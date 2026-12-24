@@ -43,7 +43,7 @@ export const AutoPush = async ({ $, directory, worktree, client }) => {
 
       // conflit non resolu : on attend que l'humain (ou l'agent) tranche
       if (st.sortie.split("\n").some((l) => /^(UU|AA|DD|AU|UA|DU|UD)/.test(l))) {
-        await journal("warn", "conflit non resolu ? push reporte")
+        await journal("warn", "conflit non resolu - push reporte")
         return
       }
 
@@ -54,14 +54,14 @@ export const AutoPush = async ({ $, directory, worktree, client }) => {
       }
 
       const horo = new Date().toLocaleString("fr-FR", { hour12: false })
-      r = await git("commit", "-m", `MAJ auto (opencode) ? ${horo}`)
+      r = await git("commit", "-m", `MAJ auto (opencode) - ${horo}`)
       if (r.code !== 0) {
         await journal("error", `commit: ${r.sortie}`)
         return
       }
 
       const br = await git("rev-parse", "--abbrev-ref", "HEAD")
-      const branche = br.code === 0 && br.sortie ? br.sortie.split("\n")[0].trim() : "main"
+      const branche = br.code === 0 && br.sortie - br.sortie.split("\n")[0].trim() : "main"
 
       r = await git("pull", "--rebase", "--autostash", "origin", branche)
       if (r.code !== 0) {
