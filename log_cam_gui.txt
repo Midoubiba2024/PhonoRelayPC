@@ -1,6 +1,0 @@
-[2K[ffplay_buffer @ 000001b7668d8ec0] Changing video frame properties on the fly is not supported by all filters.
-[ffplay_buffer @ 000001b7668d8ec0] filter context - w: 960 h: 720 fmt: 12 csp: bt470bg range: pc alpha: unspecified chroma_loc: unspecified, incoming frame - w: 960 h: 720 fmt: 12 csp: bt470bg range: pc alpha: unspecified chroma_loc: center pts_time: 0.04
-[swscaler @ 000001b7696ed2c0] deprecated pixel format used, make sure you did set range correctly
-[ffplay_buffer @ 000001b7668d9bc0] Changing video frame properties on the fly is not supported by all filters.
-[ffplay_buffer @ 000001b7668d9bc0] filter context - w: 1280 h: 720 fmt: 12 csp: bt470bg range: pc alpha: unspecified chroma_loc: unspecified, incoming frame - w: 1280 h: 720 fmt: 12 csp: bt470bg range: pc alpha: unspecified chroma_loc: center pts_time: 12.6
-[swscaler @ 000001b7696baa00] deprecated pixel format used, make sure you did set range correctly

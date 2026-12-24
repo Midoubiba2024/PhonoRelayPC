@@ -14,3 +14,27 @@ Thumbs.db
 node_modules/
 
 *.bak
+
+# --- Etat d'execution du PC (regenere a chaque lancement) ---
+attente_usb.txt
+automatismes.json
+autopair_etat.json
+dernier_fcm_token.txt
+derniere_relay.txt
+etat_canaux.json
+maj_auto.txt
+pairages_wifi.json
+parefeu_ok.flag
+reglages.json
+version_pc.txt
+erreur_pc.txt
+log_cam_gui.txt
+log_mic_gui.txt
+
+# --- Donnees collectees sur le telephone ---
+Collecte/
+Instantanes/
+Envois_iPhone/
+
+# --- Secret Firebase (cle de compte de service) ---
+fcm_key.json
