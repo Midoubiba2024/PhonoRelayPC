@@ -1,0 +1,13 @@
+﻿__pycache__/
+*.py[cod]
+build/
+dist/
+_precedent/
+AppTelephone/.gradle/
+AppTelephone/build/
+AppTelephone/app/build/
+AppTelephone/local.properties
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
