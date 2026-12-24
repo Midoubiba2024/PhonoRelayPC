@@ -91,4 +91,4 @@ echo Push termine : !AVANCE! commit(s) envoye(s) sur %BRANCH%.
 
 :fin
 endlocal
-pause
+timeout /t 5 /nobreak >nul
