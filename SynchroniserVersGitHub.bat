@@ -6,7 +6,8 @@ REM ============================================================
 REM  SynchroniserVersGitHub.bat - version durcie (24/12/2026)
 REM  - rejoue un commit local reste en attente apres un echec ;
 REM  - detecte une rebase en cours, une branche inattendue ;
-REM  - sort les fichiers d'etat et Collecte du suivi Git.
+REM  - sort les fichiers d'etat et Collecte du suivi Git ;
+REM  - pause en double-clic, aucune avec l'argument nopause.
 REM  NB : aucune parenthese dans les echo des blocs if (...)
 REM ============================================================
 
@@ -43,7 +44,7 @@ git rm -r --cached --ignore-unmatch --quiet "Collecte" >nul 2>&1
 REM --- 2. Commiter s'il y a du changement ---
 git diff --cached --quiet
 if errorlevel 1 (
-    for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm'"') do set "HORO=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm'"') do set "HORO=%%i"
     git commit -m "MAJ auto !HORO!" >nul
     if errorlevel 1 (
         echo [ERREUR] Le commit a echoue.
@@ -76,7 +77,7 @@ REM --- 5. Rebaser sur le distant, puis pousser ---
 git pull --rebase --autostash origin %BRANCH%
 if errorlevel 1 (
     echo [ERREUR] Conflit pendant le pull --rebase.
-    echo          Le commit local est conserve : resoudre, puis relancer ce script.
+    echo          Le commit local est conserve : resoudre, puis git rebase --continue, puis relancer ce script.
     goto :fin
 )
 
@@ -91,4 +92,4 @@ echo Push termine : !AVANCE! commit(s) envoye(s) sur %BRANCH%.
 
 :fin
 endlocal
-timeout /t 5 /nobreak >nul
+if /i not "%~1"=="nopause" pause
