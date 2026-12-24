@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Collecte automatique PhonoRelay (côté PC) : photos, applications et comptes via ADB.
 """
 Collecte automatique côté PC : photos, applications utilisées, comptes.
 
