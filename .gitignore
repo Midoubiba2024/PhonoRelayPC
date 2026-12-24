@@ -12,3 +12,5 @@ AppTelephone/local.properties
 Thumbs.db
 .DS_Store
 node_modules/
+
+*.bak
