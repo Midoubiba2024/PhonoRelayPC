@@ -1,0 +1,6 @@
+# Configuration de l'agent, à placer dans /data/adb/remote_agent/agent.conf
+# puis à pousser dans /data/data/com.exemple.agent/files/agent.conf
+url=wss://relay.exemple.tld/agent
+# mode jeton uniquement : décommenter, et ne pas pousser de client.p12
+# token=jeton-long-et-secret
+# id=dev1

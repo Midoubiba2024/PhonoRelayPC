@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "137152263897",
+    "project_id": "phonerelay-bb409",
+    "storage_bucket": "phonerelay-bb409.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:137152263897:android:7040d38133cbfc274670c8",
+        "android_client_info": {
+          "package_name": "fr.perso.phonerelay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDISGrfExP4z92zRd_fZSASP5T5mybMTOg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,145 @@
+==========================================================
+ GUIDE IPHONE - CAMERA ET MICRO EN DIRECT SUR LE PC
+ (iPhone relié au PC PhonoRelay, sans Mac, sans jailbreak)
+==========================================================
+
+----------------------------------------------------------
+PARTIE A - LE DIRECT (page Safari) : 5 minutes
+----------------------------------------------------------
+
+ETAPE 1 : Preparer le PC
+------------------------
+1. Double-cliquez "PhonoRelayPC.exe".
+2. Restez sur l'onglet "Camera & Micro".
+3. Cliquez par exemple "Camera arriere iPhone".
+4. Attendez 5 a 20 secondes : une adresse apparait en dessous, du type :
+
+      Sur l'iPhone, ouvrez Safari : https://xxxx-yyyy-zzzz.trycloudflare.com
+
+   NOTEZ CETTE ADRESSE (ou envoyez-la a l'iPhone : par mail, WhatsApp,
+   Messages, AirDrop n'existe pas vers PC... le plus simple : copiez-la
+   et collez-la dans un email que vous vous envoyez).
+
+IMPORTANT : ne fermez PAS la fenetre PhonoRelayPC pendant le direct.
+
+ETAPE 2 : Ouvrir le lien sur l'iPhone
+-------------------------------------
+1. Sur l'iPhone, ouvrez l'email/message et TOUCHEZ le lien
+   (commence par https://...trycloudflare.com).
+   - S'il ne se passe rien : copiez-le, ouvrez Safari, collez-le dans
+     la barre d'adresse (en haut), touchez "Aller".
+2. La page bleue nuit "PhonoRelay" s'affiche :
+   "Connecte. Le PC commande."
+
+ETAPE 3 : Autoriser camera et micro (LA FOIS QUI COMPTE)
+---------------------------------------------------------
+1. Sur la page Safari, selon le mode choisi, Safari affiche :
+      "'...' souhaite acceder a la camera et au microphone"
+   -> touchez "AUTORISER".
+2. Le texte de la page devient "EN DIRECT - gardez cette page ouverte".
+3. Regardez le PC : la fenetre "PhonoRelay iPhone" affiche maintenant
+   la camera de l'iPhone en direct, avec le son.
+
+Si rien n'apparaît sur le PC dans les 60 s, un message s'affiche dans
+le journal en bas de l'application PC. Les causes classiques :
+   - l'autorisation Safari n'a pas ete donnee (raissez-la : rechargez
+     la page, bouton rond en haut a droite, ou en re cliquant) ;
+   - Safari ferme/veille : rouvrez la page ;
+   - le lien date de plus d'une session : regenerer un lien
+     (re-cliquer le bouton iPhone sur le PC).
+
+ETAPE 4 : Couper
+----------------
+- Sur le PC : re-cliquez le bouton iPhone (il se grise), ou "TOUT COUPER".
+- Sur l'iPhone : fermez simplement l'onglet Safari.
+
+ET APRES ?
+----------
+A chaque fois que vous voulez un direct : Etape 1.3 seulement (le lien
+change a chaque creation de tunnel, par securite). L'etape Safari ne
+se fait qu'une fois par session du telephone.
+
+Si vous voulez la camera AVANT : cliquez "Camera avant iPhone" sur le
+PC, PUIS rechargez la page Safari (les commandes PC -> iPhone se
+repercutent apres quelques secondes, ou 1 simple recharge de page).
+
+
+----------------------------------------------------------
+PARTIE B - CAPTATIONS AUTOMATIQUES (app Raccourcis) : 10 minutes
+----------------------------------------------------------
+Contrairement au direct (qui exige la page ouverte), les RACCOURCIS
+fonctionnent pour "prendre une photo/envoyer un memo" immediatement,
+eventuellement programmenes.
+
+ETAPE 1 : Creer le raccourci de capture
+---------------------------------------
+1. Sur l'iPhone, ouvrez l'app "Raccourcis" (icone colorree d'Apple,
+   pre-installee ; sinon App Store > Raccourcis).
+2. Onglet "Raccourcis" > bouton "+" (en haut a droite).
+3. Nommez-le "Vers PC PhonoRelay".
+4. Touchez "Ajouter une action" > cherchez "Capturer video"
+   (ou "Prendre une photo" / "Dictaphone") > selectionnez-la.
+5. Dans l'action : reglez la duree desiree, et desactivez
+   "Afficher l'apercu camera" pour rester discret.
+
+ETAPE 2 : Envoyer vers le PC
+----------------------------
+6. Touchez "Ajouter une action" a nouveau > cherchez
+   "Obtenir le contenu de l'URL" > selectionnez-la.
+7. Dans cette action, reglez precisement :
+      - Methode  : POST      (tenez : c'est un menu deroulant)
+      - URL      : l'adresse que le PC affiche dans son journal
+                 ("Reception iPhone : http://IP-du-PC:8889/upload")
+                 -> tip : tapez l'IP locale du PC (ex 192.168.1.5:8889)
+                    quand vous etes a la maison.
+      - Developpez "Corps" -> Type = "Fichier"
+8. Touchez "Ajouter une action" > cherchez "Continuer" pour eviter
+   les messages de confirmation ; enfin "Assistant"...
+
+Simplification : ajoutez aussi une action "Terminer le raccourci".
+
+ETAPE 3 : Tester manuellement
+-----------------------------
+1. Dans l'app Raccourcis, touchez la vignette "Vers PC PhonoRelay".
+2. La camera filmee par le raccourci s'envoie au PC :
+   le journal de PhonoRelayPC affiche
+      "[+] iPhone : fichier recu (...) -> iPhone_....mp4"
+3. Ouvrez le dossier "Envois_iPhone" sur le PC : le fichier y est !
+
+ETAPE 4 : Automatiser (executions tous seuls)
+---------------------------------------------
+1. Dans l'app Raccourcis > onglet "Automatisation" > "+"
+2. Choisissez le declencheur :
+      - "Heure du jour"      : ex. tous les jours a 14h00
+      - "Depart / Arrivee"   : ex. arrive a la maison
+      - "Chargeur"           : des que le tel est branche
+      - "Wi-Fi"              : des que le tel rejoint votre box
+      - "NFC"                : en approchant un tag sticker
+      - "Focus", "Mode avion", etc.
+3. Apres avoir choisi le declencheur :
+      - ajoutez "Executer le raccourci" > "Vers PC PhonoRelay"
+      - DESACTIVEZ "Demander avant d'executer" (sinon l'iPhone
+        demandera confirmation a chaque fois).
+4. Validez. Fini : les captures partiront toutes seules.
+
+REGLES iOS A CONNAITRE
+----------------------
+- iOS liste chaque captation : un voyant vert/orange s'allume,
+  les notations "il y a 1 min" apparaissent dans la timeline des
+  permissions. C'est voulu par Apple et non desactivable.
+- La capture RATE par economie d'energie : dans Reglages >
+  Batterie > mode economy OFF, et Reglages > Generals >
+  Arriere-plan app Rafraichissement > Raccourcis ON.
+- Les envols passent en Wi-Fi domestique ; pour l'exterieur il
+  faut un direct sur IP publique ou partager une connexion.
+
+
+----------------------------------------------------------
+MEMO DES DEUX SYSTEMES
+----------------------------------------------------------
+DIRECT en continu.................. PARTIE A (page Safari)
+CAPTURE AUTO en un clin d'oeil..... PARTIE B (Raccourcis)
+Les deux ensemble.................. couverture complete.
+
+En cas de blocage : le journal en bas de PhonoRelayPC explique
+chaque echec. Recopiez le message pour obtenir de l'aide.

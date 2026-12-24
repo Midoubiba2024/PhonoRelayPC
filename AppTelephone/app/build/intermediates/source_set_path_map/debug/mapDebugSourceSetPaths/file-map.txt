@@ -1,0 +1,13 @@
+fr.perso.phonerelay.app-jetified-firebase-common-21.0.0-0 C:\Users\Dell\.gradle\caches\transforms-4\13a0f266aa13355f736946df9dcafaf7\transformed\jetified-firebase-common-21.0.0\res
+fr.perso.phonerelay.app-jetified-firebase-messaging-24.0.3-1 C:\Users\Dell\.gradle\caches\transforms-4\8104398479b888c8052a4e1c7b46294f\transformed\jetified-firebase-messaging-24.0.3\res
+fr.perso.phonerelay.app-jetified-play-services-base-18.0.1-2 C:\Users\Dell\.gradle\caches\transforms-4\bc92263eef819afad0723616a1470473\transformed\jetified-play-services-base-18.0.1\res
+fr.perso.phonerelay.app-core-1.2.0-3 C:\Users\Dell\.gradle\caches\transforms-4\cd4a42b21196fdec31271c559b62e058\transformed\core-1.2.0\res
+fr.perso.phonerelay.app-jetified-play-services-basement-18.3.0-4 C:\Users\Dell\.gradle\caches\transforms-4\d05bc38da5c0d3d3b869a2fde3fdda1c\transformed\jetified-play-services-basement-18.3.0\res
+fr.perso.phonerelay.app-pngs-5 E:\DEV\OutilTelephone\AppTelephone\app\build\generated\res\pngs\debug
+fr.perso.phonerelay.app-res-6 E:\DEV\OutilTelephone\AppTelephone\app\build\generated\res\processDebugGoogleServices
+fr.perso.phonerelay.app-resValues-7 E:\DEV\OutilTelephone\AppTelephone\app\build\generated\res\resValues\debug
+fr.perso.phonerelay.app-packageDebugResources-8 E:\DEV\OutilTelephone\AppTelephone\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+fr.perso.phonerelay.app-packageDebugResources-9 E:\DEV\OutilTelephone\AppTelephone\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+fr.perso.phonerelay.app-debug-10 E:\DEV\OutilTelephone\AppTelephone\app\build\intermediates\merged_res\debug\mergeDebugResources
+fr.perso.phonerelay.app-debug-11 E:\DEV\OutilTelephone\AppTelephone\app\src\debug\res
+fr.perso.phonerelay.app-main-12 E:\DEV\OutilTelephone\AppTelephone\app\src\main\res

@@ -1,0 +1,9 @@
+{"ts":"2026-12-15T22:42:45.569Z","event":"relay.start","port":18443}
+{"ts":"2026-12-15T22:42:45.718Z","event":"agent.online","device":"dev1","ip":"::1"}
+{"ts":"2026-12-15T22:42:45.719Z","event":"session.start","id":"s1","device":"dev1","client":"laptop"}
+{"ts":"2026-12-15T22:42:46.025Z","event":"session.end","id":"s1","device":"dev1","reason":"appareil hors ligne"}
+{"ts":"2026-12-15T22:42:46.025Z","event":"attach.refus","client":"laptop","device":"dev2"}
+{"ts":"2026-12-15T22:42:46.025Z","event":"agent.offline","device":"dev1"}
+{"ts":"2026-12-15T22:42:46.080Z","event":"relay.start","port":18444}
+{"ts":"2026-12-15T22:42:46.218Z","event":"agent.online","device":"dev1","ip":"::1"}
+{"ts":"2026-12-15T22:42:46.438Z","event":"session.start","id":"s1","device":"dev1","client":"laptop"}

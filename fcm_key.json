@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "phonerelay-bb409",
+  "private_key_id": "c13bb8df25aab3bc82f151b499b277492b48a299",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCwBmOB8v9b+xN/\nANhMHzgfRFxb0ASGMQnUuixwx75rOj+Me+3GnPQ34l9bca0gZ8Ng8xNe12fxi0x9\n5uKv28AKj8GT55IYm3Ezv7Hsl3bik0FqzPpgAvFCZjTvlHpL7M5EkmpKjaq3IMoV\nfVaTPyrSqpbUIs9DF8u2CvrKbatMZfevWBWhaVUjcWmD3697mzcP9i+U+XB1OZAM\nhJMfgYRdMqMU3ADWQWkPmYj/MYNxpp2ZiYS+mzfRe5Ld+rb4vJQjx4joB2QRVz2B\nRPdyHfyPpVBcG4WpDt2y6Cs/EbUCWvpLLklOa5Sr55EyfOiNFIC3YSUWu3RAl4Ls\n+d72hCWZAgMBAAECggEAGvv1EogXMBk+qorinajGMw+JE7oWjMvFCgtlof8SPeCM\nEBPfe5cMCT/MBnoCuaOuhpTnifPTnL+8q4BS4p/5bKUPs9tywLrzkPn4uKBE5Vmq\n/vMKtDU/REKO0uYcFA+VVLBtWEh8vIjA8f0TjIxzxXUenMlJT1Zn2txhXdmPbQKO\nMyh8w0cjcaIBuOpMvXS9AsJ5RoRfMPzsFm6MBvpY7q89ngKBRZIkYJAdKD1TEXEO\nl1umaU5xp/VJudsWz+TIuCTwPMJk3RY0N3gTZXx3gQQlGA46P97tufzvzYlsXnpH\nATGwXndCTMjQJDUe4JIa48m5HEZXs9KOpesL5ugEEQKBgQDeEZ3yW/oEKK7hU1AB\nOgLrNPKT9DDy0t6S92W0nbjqvOH+A1QzGvpdglez3dj0neeJ7O2s04W3hxXQC1Lr\n8YK13++9jQp8xxhy404n7eriIR7CLFP0fzhxF0dvmTUjSaxtss1Q3q8OThef6NmS\npeY3IVbGel0SpGnHDZnMkP7tzwKBgQDK67uRFW5UZC4/nPC0WAxtXhFmmiZr5hB0\nWbdr1lH/FSZfWrWEnaqcC6oxdveT2lWVlVAaPyZYV897SzYP/S4HhU3Y1YktkCe5\nLehmdeZUOBKufdZA3IyFudTfZPBCkAxq8I9FsPGKPQyZECeOBTCCchRehqOFQyzS\nUVn6XFC4FwKBgQCunDWQWqfk20Re4g5XWJDw9ooCshBG7m2aK7Mp6JZ85JXiECYF\npSHVouZpBHhSJ1LmzYg4y30pyKrrEexan2TCs1kjtyHW6QmdVIOgu99jfN1dmlNN\nPTdZHQ/LfTEeFRDilKQCAYat/dNvpjxlpdK16J39pDtIrESMAnK7OgtpWwKBgEZH\ngrzq+T1NPR9XEZ7EZ/lw/QHWHbx8//HsKLS2k8uO3a1k0z1NBgvpllZvZ6vTkJSw\nFAAjIvqx3vBKyjybaVe9eYrB2jLnnHpsRfNGnjFJAl9gwdXRDPI7vFhqszO6hDJ9\ngoGWmPFR140jpS9w6K4lKJzccMH01A87kbg+RM6dAoGBANnVCrX2zjn/Auz6z3H2\nJjx71xLkg44hu4JUdwe1x5I5hLEYPmnic7R7xqMq/w/xkbw0hylfxEwc0B7w7U0d\nxF9jY4aZ2BQscmjD8yZO38idps6RzRybw8bilP2LezfRh4jn07Zm6Qp5Ry4PgJfp\nFtv3MygZwtbiApx8tITuBH2x\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@phonerelay-bb409.iam.gserviceaccount.com",
+  "client_id": "115051063123774146250",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40phonerelay-bb409.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

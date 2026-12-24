@@ -1,0 +1,4 @@
+{
+  "client:laptop": ["dev1"],
+  "client:atelier": ["*"]
+}

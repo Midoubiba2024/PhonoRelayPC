@@ -1,0 +1,186 @@
+=====================================================================
+ OUTIL TELEPHONE -> PC  :  CAMERA + SON A DISTANCE (usage legitime)
+=====================================================================
+
+CE QUE FAIT CE PROGRAMME
+------------------------
+Depuis votre PC, vous pouvez ouvrir a volonte :
+  - la camera (avant ou arriere) du telephone, en direct ;
+  - le son du telephone (systeme) ET/OU le micro ;
+  - tout l'ecran du telephone.
+En USB ou en WiFi, sans toucher le telephone apres la config initiale.
+
+IMPORTANT (legal et technique)
+------------------------------
+Le telephone doit avoir consenti UNE FOIS au debogage USB. Sans cela,
+Android interdit techniquement tout acces distant : aucun programme
+ne peut contourner cette regle sans "root" ni installer un logiciel
+espion, ce qui serait illegal (atteinte a la vie privee).
+Utilisez donc cet outil uniquement pour :
+  - vos propres telephones ;
+  - ceux de membres de votre famille AVEC leur accord
+    (controle parental, bebe-phone, camera de surveillance avec un
+     vieux telephone, aide a distance a un parent, etc.).
+
+CONFIGURATION INITIALE (une seule fois, ~5 minutes)
+----------------------------------------------------
+1. Sur le telephone : Parametres > A propos du telephone >
+   touchez 7 fois sur "Numero de build" -> le mode developpeur est active.
+2. Parametres > Options pour developpeurs :
+   - activez "Debogage USB" ;
+   - activez "Restereveille" (evite les coupures USB) ;
+   - gardez le WiFi actif pour le mode sans fil.
+3. Branchez le telephone au PC avec le cable USB.
+4. Une popup s'affiche SUR LE TELEPHONE : "Autoriser le debogage USB ?"
+   -> cochez "Toujours autoriser depuis cet ordinateur" -> OK.
+   C'est LA seule autorisation a donner, jamais revoter ensuite.
+5. Double-cliquez sur "Demarrer.bat".
+
+UTILISATION QUOTIDIENNE
+-----------------------
+- Double-cliquez "Demarrer.bat".
+- Choisissez 1 (ecran+son), 2 (camera+micro) ou 4 (son seul).
+- Pour le mode WIFI sans cable : branchez une fois en USB, choisissez 5,
+  debranchez le cable : ensuite le menu reconnectera tout seul le
+  telephone a chaque demarrage (PC et telephone sur le meme WiFi).
+
+MODE A DISTANCE PAR INTERNET (partout, hors de chez vous)
+----------------------------------------------------------
+Principe : le PC et le telephone sont relies par le VPN gratuit
+Tailscale, deja installe sur le PC. Ca marche depuis n'importe quel
+lieu (bureau, 4G, hotel...) et c'est chiffre de bout en bout.
+
+Configuration (une seule fois) :
+1. Sur le telephone : installez "Tailscale" depuis le Play Store.
+2. Ouvrez Tailscale sur le telephone et connectez-vous avec LE MEME
+   compte que le PC (compte Midoubiba2024).
+3. Activez Tailscale sur le telephone (bouton ON) et dans les
+   parametres Android, desactivez l'optimisation de batterie pour
+   Tailscale (sinon Android le tue en arriere-plan).
+4. Branchez une fois le telephone en USB au PC, choisissez l'option 5
+   (ca active l'ecoute reseau du telephone), debranchez.
+5. Essayez l'option 7 : le telephone apparait, connexion automatique.
+
+Utilisation a distance :
+- Ouvrez simplement le menu (Demarrer.bat) puis option 8 (reconnexion
+  rapide) ou 7, et utilisez 1 a 4 normalement.
+- Fonctionne partout ou le PC ET le telephone ont Internet.
+
+Important :
+- Apres un REDEMARRAGE du telephone, l'ecoute reseau (port 5555) est
+  desactivee par Android : il faut reforcer l'option 5 via une petite
+  session USB (ou depuis chez vous). Astuce : laisser Tailscale et le
+  cable secteur branches pour eviter les redemarrages.
+- Le telephone doit rester allume avec Internet pour etre joignable.
+
+=================================================================
+ PARTIE 2 : L'APPLICATION PHONORELAY (sans VPN, votre propre app)
+=================================================================
+Le dossier contient l'application Android deja compilee :
+  PhonoRelay.apk   <- a installer sur le telephone
+  AppTelephone/    <- ses sources (projet Android Studio complet)
+
+INSTALLATION (une fois)
+1. Copiez PhonoRelay.apk sur le telephone (cable, mail...), ouvrez-le,
+   acceptez "Installer une application inconnue".
+2. Lancez PhonoRelay, accordez caméra + micro + notifications (une fois).
+3. Touchez ACTIVER. C'est tout : l'app tourne en fond, discret
+   (petite notification obligatoire imposee par Android).
+4. Dans l'app, laissez "Redemarrage auto" active : le service
+   se relanca seul a chaque redemarrage du telephone.
+
+UTILISATION DEPUIS LE PC
+- Telephones sur le meme WiFi que le PC : Demarrer.bat -> option 9.
+  Le programme detecte tout seul le telephone (annonces UDP) et
+  ouvre la video (MJPEG) et/ou le son (PCM) dans des fenetres ffplay.
+- Depuis un autre reseau : touchez 9 puis saisissez l'IP du telephone
+  a la main (ou configurez une redirection de port 8888 sur votre box
+  pour y acceder depuis l'exterieur ; chaque connexion exige le jeton
+  secret genere par l'app, protege l'acces).
+
+SECURITE INTEGREE
+- Chaque connexion HTTP doit presenter le jeton secret affiche dans
+  l'app (?t=XXXX) : personne d'autre que vous ne peut ouvrir les flux.
+- Les flux ne transitent par aucun serveur externe : direct PC<->tel.
+
+NOTE TECHNIQUE (Android 11+)
+- Android impose une notification visible lorsqu'une app utilise
+  camera/micro en fond : il est impossible de faire mieux (par design,
+  anti-logiciel espion). Notre notification est discrete et priorite basse.
+
+VERSION 2.4 (11/12/2026) : IPHONE EN DIRECT VIA SAFARI (sans Mac !)
+--------------------------------------------------------------------
+Pour la PREMIERE fois, la camera et le micro d'un iPhone peuvent arriver
+EN CONTINU sur le PC, legalement, sans Mac et sans compte Apple :
+
+1. Dans l'onglet "Camera & Micro", cliquez par exemple
+   "Camera arriere iPhone". L'application cree un lien HTTPS securise
+   du type https://quelque-chose.trycloudflare.com et l'affiche.
+2. Sur l'iPhone, ouvrez CE LIEN dans Safari (envoyez-le par mail...).
+3. Safari demande la permission camera/micro -> autorisez.
+4. La fenetre "PhonoRelay iPhone" s'ouvre sur le PC : c'est EN DIRECT.
+5. Gardez la page Safari ouverte (iOS suspend le navigateur en fond :
+   c'est sa nature ; pour un decoenchement automatique, utilisez aussi
+   les raccourcis, cf. partie precedente).
+Le bouton re-clique sert d'interrupteur, et TOUT COUPER arrete tout.
+
+Limites honnetes : le direct exige la page Safari ouverte et le tel
+eveille ; la quality suit le reseau. Le modele precedent (raccourcis
+avec envoi de fichiers) reste actif pour les captations automatiques.
+
+VERSION 2.3 (11/12/2026) : ENREGISTREMENTS D'APPELS + ECRAN EN DIRECT
+----------------------------------------------------------------------
+Nouveautes :
+- Onglet "Appels enregistres" : tout appel passe/recus est automatiquement
+  enregistre par l'app du telephone (fichier audio). Consultation ici :
+  double-clic sur une ligne = telecharge et ouvre dans votre lecteur.
+- Interrupteur ECRAN dans l'onglet Camera & Micro : miroir de l'ecran du
+  telephone dans le PC. AVANT le premier usage : bouton
+  "AUTORISER L'ECRAN (diffusion)" dans l'app Android (boite de dialogue
+  systeme obligatoire, une fois par session).
+- Bouton "Ecran HD (scrcpy)" : meme chose en tres fluide (via le mode
+  reseau activer par l'option 5 du MenuConsole, cable une fois).
+
+NOUVELLE VERSION (v2) : INTERFACE GRAPHIQUE + SMS + APPELS + EXE
+-----------------------------------------------------------
+- Double-cliquez "Demarrer.bat" (ou directement "PhonoRelayPC.exe",
+  version exe autonome qui n'exige pas Python) : fenetre sombre moderne
+  a trois onglets integres :
+    Onglet CAMERA & MICRO : interrupteurs on/off independants, bascule
+      Arriere/Avant, photo instantanee, bouton TOUT COUPER.
+    Onglet SMS : les 300 derniers SMS, recus et envoyes, charges par
+      le bouton "Charger / actualiser", colores selon le sens.
+    Onglet JOURNAL D'APPELS : historique colore (entrant=vert,
+      sortant=bleu, manque=rouge) avec duree de chaque appel.
+  * Detection et connexion automatiques du telephone.
+  * CASES A COCHER pour activer/couper CAMERA et MICRO separement,
+    a tout moment.
+  * Selecteur de camera : Arriere / Avant (bascule a chaud).
+  * Bouton "Photo instantanee" (capture JPEG ouverte automatiquement).
+  * Boutons "SMS (300 derniers)" et "Journal d'appels" : listes triees
+    du plus recent au plus ancien, lues directement sur le telephone.
+  * Fermer la fenetre COUPE PROPREMENT tous les flux (plus de son
+    residual apres fermeture).
+- L'ancien menu texte reste disponible via "MenuConsole.bat".
+
+SUR LE TELEPHONE (mise a jour) :
+1. Reinstallez le PhonoRelay.apk fourni (version 2).
+2. Ouvrez l'app : de nouvelles permissions sont demandees (SMS et
+   journal d'appels) -> ACCORDEZ-LES pour voir SMS et appels sur le PC.
+3. Appuyez ACTIVER. Fini.
+
+=================================================================
+ LIMITES CONNUES
+=================================================================
+- La camera ne fonctionne que si aucune autre application ne l'utilise.
+- Le son et la camera demandent Android 11 ou plus recent (2019+).
+- En WiFi, si le PC dort ou que le telephone change d'adresse IP,
+  relancez le menu (option 6) ou refaites la detection (option 5).
+
+DEPANNAGE RAPIDE
+----------------
+- "Aucun telephone detecte" : verifiez le debogage USB + acceptez la popup.
+- Ecran noir dans la fenetre scrcpy : declenchez un appel de camera
+  dans une appli, puis fermez-la (la camera etait occupee).
+- Son graisse/desynchronise : normal sur certains televiseurs WiFi,
+  branchez plutot en USB ou reessayez.

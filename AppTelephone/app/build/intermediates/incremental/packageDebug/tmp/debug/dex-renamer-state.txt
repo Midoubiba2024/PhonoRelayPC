@@ -1,0 +1,4 @@
+#Thu Dec 17 10:54:32 CET 2026
+base.0=E\:\\DEV\\OutilTelephone\\AppTelephone\\app\\build\\intermediates\\dex\\debug\\mergeDexDebug\\classes.dex
+renamed.0=classes.dex
+path.0=classes.dex

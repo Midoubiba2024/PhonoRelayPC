@@ -1,0 +1,6 @@
+id=remote_agent
+name=Agent d'accès distant
+version=1.0
+versionCode=1
+author=exp-code
+description=Installe l'agent en /system/priv-app, accorde les permissions privilégiées et le relance au démarrage.

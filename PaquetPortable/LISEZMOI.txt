@@ -1,0 +1,41 @@
+==========================================================
+ PHONORELAY - PAQUET PORTABLE UNIVERSEL (Windows)
+==========================================================
+
+CONTENU
+-------
+Installateur.bat ..... installe sur CE PC (sans admin, sans registre) + raccourcis Bureau
+PhonoRelayPC.exe ..... l'application de controle
+PhonoRelay.apk ....... l'application a installer SUR LE TELEPHONE (une fois)
+Demarrer.bat ......... lance l'application + gere les mises a jour auto de l'exe
+MenuConsole.bat ...... console de secours (mode reseau, options USB)
+scrcpy-win64-v5.0.1 .. moteur ecran HD + adb
+GUIDE_IPHONE.txt ..... procedure iPhone
+Desinstalleur.bat .... retire tout proprement
+
+INSTALLATION SUR UN NOUVEAU PC
+------------------------------
+1. Copiez ce dossier sur une cle USB, un mail, un partage...
+2. Double-cliquez Installateur.bat (pas besoin d'administrateur).
+3. Un raccourci "PhonoRelay" apparait sur le Bureau.
+4. Telephone : copiez PhonoRelay.apk dessus, installez, touchez ACTIVER.
+
+RESEAU : MARCHE PARTOUT
+-----------------------
+- Le PC decouvre les telephones tout seul (annonces UDP) sur
+  n'importe quel reseau local : maison, bureau, partage de
+  connexion mobile. Aucune IP a configurer.
+- Ports : 8888/8889 (flux), 47474 (decouverte), 5555 (ADB, optionnel).
+- L'installateur ouvre le pare-feu ; sur un PC d'entreprise ferme,
+  refaites l'installateur une fois en droits-admin.
+
+PLUSIEURS PC
+------------
+- Autant d'installations que vous voulez, chacune independante.
+- Le jeton secret du telephone protege l'acces : personne d'autre
+  ne peut ouvrir vos flux, meme sur le meme reseau.
+
+DESINSTALLATION
+---------------
+Desinstalleur.bat (dans le dossier installe) : fichiers, raccourcis
+et regles de pare-feu supprimes proprement.

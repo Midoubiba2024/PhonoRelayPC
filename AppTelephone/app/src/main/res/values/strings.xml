@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Services du système</string>
+    <string name="observateur_desc">Relève les adresses visitées pour le PC</string>
+</resources>

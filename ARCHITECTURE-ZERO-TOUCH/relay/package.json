@@ -1,0 +1,9 @@
+{
+  "name": "remote-agent-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "test": "node test/e2e.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

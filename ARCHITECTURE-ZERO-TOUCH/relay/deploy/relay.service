@@ -1,0 +1,30 @@
+[Unit]
+Description=Relais d'accès distant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=relay
+Group=relay
+WorkingDirectory=/opt/relais
+Environment=PORT=8443
+Environment=TLS_DIR=/etc/relais/pki
+Environment=ACL_FILE=/etc/relais/acl.json
+Environment=AUDIT_FILE=/var/log/relais/audit.log
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+
+# durcissement
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/relais
+ReadWritePaths=/var/log/relais
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

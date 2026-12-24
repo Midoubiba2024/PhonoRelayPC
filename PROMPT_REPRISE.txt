@@ -1,0 +1,12 @@
+Reprise du projet PhonoRelay.
+
+Dossier de travail (BASE) : C:\Users\Dell\Workspace\test\OutilTelephone (miroir de secours : E:\DEV\OutilTelephone).
+Lis d'abord FICHE_PASSATION_2026-12-17.txt en entier, puis FICHE_PASSATION_COMPLET.txt si tu as besoin de l'historique. Les sources utiles : interface.py (PC), collecte.py, AppTelephone\ (APK).
+
+Ce que j'attends de toi :
+- Va voir l'état réel avant de parler (fichiers, versions, appareil branché ou non) et dis la vérité, y compris quand quelque chose ne marche pas.
+- Chiffres et preuves plutôt que promesses. Si un test n'a pas pu être fait, dis-le.
+- Après chaque modification : compile, teste (test_verrou.py quand il touche au verrouillage), puis synchronise C: vers E: avec SynchroniserVersE.bat (ou SynchroniserVersC.bat, conservé, même sens C: -> E:).
+- Ne casse pas les acquis : APK versionCode 28, PC v3.35, 8 onglets, collecte automatique, service d'observation activé par réglage, débogage USB ON + Blocage auto OFF.
+
+Première action attendue : lire la fiche, vérifier si un téléphone est joignable, et me dire ce qui est ouvert (mots de passe via adb backup, visibilité des comptes) avant de proposer la suite.

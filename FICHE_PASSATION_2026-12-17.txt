@@ -1,0 +1,120 @@
+═══════════════════════════════════════════════════════════════════════════
+  FICHE DE PASSATION — PHONORELAY — 17/12/2026 (remplace celle du 14/12)
+  Pour l'IA ou le développeur qui reprend le projet sans avoir vécu la session.
+  Écrite après une journée de travail réel sur appareil : lis la section 7
+  AVANT de toucher au code, elle contient les pièges coûteux.
+  MISE À JOUR 21/12/2026 : PaquetPortable aligné (voir §9).
+═══════════════════════════════════════════════════════════════════════════
+
+§0 — OÙ EST QUOI
+  Dossier de travail (BASE)  : C:\Users\Dell\Workspace\test\OutilTelephone
+  Miroir de secours          : E:\DEV\OutilTelephone
+  Synchronisation            : SynchroniserVersE.bat (C: → E:, garde _precedent)
+                               (SynchroniserVersC.bat conservé, même sens C: → E:)
+  Appareil de test           : Galaxy A17 5G, série R5CYA28TCYZ, IP 192.168.1.98
+  PC                         : DESKTOP-9K8A90H, Tailscale 100.119.190.71
+
+  Versions à la date de cette fiche (mise à jour 21/12/2026) :
+    interface.py v3.35 · PhonoRelay.apk versionCode 28 · PhonoRelayPC.exe v3.35
+    (reconstruit le 21/12 à 23:23, 31,8 Mo, icône personnalisée conservée)
+
+§1 — PHILOSOPHIE (inchangée)
+  Contrôle de SES appareils, depuis le PC. Jamais d'espionnage.
+  Contrat : automatisation maximale, zéro action sur le téléphone. Les seuls
+  gestes physiques irréductibles sont : accepter la popup d'autorisation USB au
+  premier câble, et brancher le câble après un redémarrage pour réarmer ADB.
+
+§2 — CE QUI A ÉTÉ AJOUTÉ LE 17/12
+  a) Verrouillage automatique neutralisé, depuis l'app PC (carte Réglages) :
+     - mécanismes : dismiss-keyguard, locksettings set-disabled true, retrait du
+       PIN par clear --old, délais à zéro, écran maintenu allumé ;
+     - RELECTURE obligatoire de get-disabled : le code retour ment ;
+     - réapplication au démarrage et chaque minute ;
+     - téléphone actuellement SANS CODE (empreinte retirée aussi). Pour remettre
+       un verrou : locksettings set-pin <code>, puis la carte + redémarrage.
+  b) Collecte automatique (collecte.py, onglet 📦 Collecte) : photos et vidéos
+     par ADB incrémental (index taille+date, plafonds), documents des
+     Téléchargements, rapport d'activité, mode USB « transfert de fichiers »
+     forcé par svc usb setFunctions mtp.
+  c) APK v28 — points d'entrée /photos /sessions /apps /accounts /history.
+     /history s'appuie sur un service d'accessibilité (NavigateurObserver) qui
+     relève l'adresse dans Chrome, Samsung Internet, Firefox, Brave, Opera et le
+     titre côté YouTube. Activation sans action utilisateur :
+       settings put secure enabled_accessibility_services \
+                fr.perso.phonerelay/.NavigateurObserver
+
+§3 — POURQUOI LE SERVICE D'OBSERVATION
+  Ce build n'a plus `content query` (cmd content : « Unknown command: query ») et
+  l'appareil n'est PAS rooté. Le fournisseur d'historique de Chrome existe mais
+  répond 0 ligne (constaté au niveau du curseur). L'observation comble le trou.
+  Samsung Internet est le navigateur par défaut ici, pas Chrome.
+
+§4 — CONSTRUIRE
+  APK :
+    set JAVA_HOME=C:\Users\Dell\tools\jdk17
+    set ANDROID_HOME=C:\Users\Dell\tools\android-sdk
+    cd AppTelephone && C:\Users\Dell\tools\gradle\bin\gradle assembleDebug
+    copier AppTelephone\app\build\outputs\apk\debug\app-debug.apk vers PhonoRelay.apk
+    NB gradle.properties impose debug débridé : debuggable false (anti
+    WAIT-DEBUGGER). Ne pas le remettre à true.
+  EXE :
+    python -m PyInstaller --noconfirm --onefile --windowed \
+        --icon icone_phonerelay.ico --name PhonoRelayPC interface.py
+    puis copier dist\PhonoRelayPC.exe vers la racine (garder l'ancien en _precedent)
+  Après chaque install d'APK : réécrire enabled_accessibility_services (vider
+  puis remettre) ET relancer le service — un remplacement d'APK débinde le
+  service et tue MediaService.
+
+§5 — VÉRIFICATIONS QUI MARCHENT (à rejouer après toute modification)
+  python test_verrou.py                 → 7 contrôles, doit être tout vert
+  python -m py_compile interface.py collecte.py
+  http://IP:8888/apps|sessions|photos|history?t=<jeton>   (jeton dans la balise)
+  adb shell locksettings get-disabled   → true attendu
+  adb shell dumpsys window policy | grep -A2 KeyguardStateMonitor → mIsShowing=false
+  Un JPEG de test poussé dans /sdcard/DCIM/Camera doit ressortir dans /photos
+  après am broadcast MEDIA_SCANNER_SCAN_FILE.
+
+§6 — ÉTAT CONNU, NON RÉSOLU
+  • Mots de passe : inaccessibles sans root. `adb backup` les contient mais exige
+    une confirmation sur le téléphone, à chaque fois. Piste ouverte : parser
+    l'archive .ab et exposer Login Data.
+  • /accounts renvoie 0 (visibilité des comptes Google) : le PC retombe sur
+    dumpsys account. À traiter par une déclaration de visibilité.
+  • Après redémarrage du téléphone, adbd n'écoute plus : câble obligatoire pour
+    réarmer 5555. La balise UDP, elle, continue d'émettre (vérifié).
+  • Les entrées YouTube peuvent être du texte de description, pas le titre exact.
+  • Un fichier nommé « ${ARCHIVE_NAME}.zip » traînait à la racine (supprimé).
+
+§7 — PIÈGES PAYÉS (ne pas les repayer)
+  1. locksettings set-disabled true rend 0 et affiche « set to true » SANS rien
+     enregistrer quand un PIN existe. Toujours relire get-disabled.
+  2. L'effet réel demande un REDÉMARRAGE : l'écran de verrouillage ne relit son
+     état qu'à sa recréation.
+  3. StringVar.get() lu depuis un thread renvoie une chaîne vide : lire l'IP
+     dans le thread UI et la passer en argument.
+  4. Git Bash convertit les arguments commençant par / : préfixer les commandes
+     adb par MSYS_NO_PATHCONV=1, sinon les chemins distants deviennent Windows.
+  5. content query n'existe plus ici ; ne pas bâtir de collecte dessus.
+  6. Le Wi-Fi d'ADB tombe quand l'écran dort : choisir le transport (Wi-Fi puis
+     USB) au lieu de coder un seul canal.
+  7. su est absent (pas de root) : tester sa présence une fois, ne pas le tenter
+     systématiquement.
+
+§8 — PROCHAINE ÉTAPE UTILE
+  Parser `adb backup` du navigateur pour les identifiants, et déclarer la
+  visibilité des comptes. Ensuite seulement, envisager l'iPhone (rien n'est
+  branché, et sans MDM la collecte automatique n'y est pas possible).
+
+§9 — ALIGNEMENT DU PAQUETPORTABLE (21/12/2026)
+  PaquetPortable\ contenait encore l'APK v27 et l'exe v3.33 du 16/12, plus une
+  fiche de passation du 14/12. Aligné sur la racine, copies vérifiées à
+  l'octet près (cmp) :
+    PaquetPortable\PhonoRelay.apk    = racine, versionCode 28 (2 063 153 o)
+    PaquetPortable\PhonoRelayPC.exe  = racine, v3.34 (31 780 059 o)
+    PaquetPortable\FICHE_PASSATION_COMPLET.txt  = racine
+    PaquetPortable\FICHE_PASSATION_2026-12-17.txt = présent (cette fiche)
+  ALIGNÉ AUSSI le 21/12 : Rapport_PhonoRelay.docx/.pdf régénérés (3 pages,
+  10 sections) et recopiés dans la racine, PaquetPortable\ et RAPPORTS\.
+  Tailscale.apk et scrcpy n'ont pas changé.
+  Rappel : encore une fois, ne pas recopier un APK vers PaquetPortable sans
+  réécrire ensuite enabled_accessibility_services sur le téléphone.

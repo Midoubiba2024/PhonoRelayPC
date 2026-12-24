@@ -1,0 +1,11 @@
+rajoute  ces methodes dans l'appli pc pour désactiver durablement le bloqueur atotmatique de android :
+Les trois mécanismes, cumulés
+
+ 1. Device Owner : setKeyguardDisabled(true). Persiste, et écarte l'écran déjà affiché depuis l'API 28. Sans effet si un code est défini — d'où le point 2.
+ 2. Sans Device Owner : locksettings set-disabled true, après retrait du code (--old <code>).
+ 3. Réglages : lock_screen_lock_after_timeout à 0, screen_off_timeout au maximum, svc power stayon true, et wm dismiss-keyguard pour écarter l'écran courant.
+ Réserves honnêtes
+
+ - Certains ROM constructeur réappliquent leur politique : d'où la réapplication périodique, et le fait que locksettings get-disabled soit vérifié plutôt que supposé.
+ - Écran toujours allumé = consommation ; stayon true ne vaut que branché, sinon préférer stayon usb.
+ - Si un code est posé après coup, il faut repasser lock.off avec ce code.,   fais ca puis teste le en reel puis livre moi ton rapport detaillé de ce que tu a fais

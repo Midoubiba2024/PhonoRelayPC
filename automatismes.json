@@ -1,0 +1,8 @@
+{
+ "veille_usb": true,
+ "surveillant": true,
+ "autopair": true,
+ "auto_reveil": true,
+ "maj_auto_tel": true,
+ "defaut_onboarding": true
+}
